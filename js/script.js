@@ -1,3 +1,6 @@
+const musicaInicial=document.querySelector('#musica-player');
+if(musicaInicial)musicaInicial.volume=0.5;
+
 document.addEventListener('DOMContentLoaded',async()=>{
   document.querySelectorAll('.ano').forEach(el=>el.textContent=new Date().getFullYear());
 
@@ -144,6 +147,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
 
   const musica=document.querySelector('#musica-player'),botaoMusica=document.querySelector('#musica-toggle');
   if(musica&&botaoMusica){
+    musica.volume=0.5;
     const atualizarBotao=ativa=>{
       botaoMusica.setAttribute('aria-pressed',String(ativa));
       botaoMusica.textContent=ativa?'❚❚ Pausar música':'♪ Ativar música';

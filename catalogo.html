@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HD8RQTGHDZ"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
 
-      gtag('config', 'G-HD8RQTGHDZ');
+        gtag('config', 'G-HD8RQTGHDZ');
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,20 +18,43 @@
     <link rel="icon" href="img/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=20261011-5">
-    <style>.logo img{filter:none;height:50px;width:auto;max-height:50px;display:block;object-fit:contain}@media(max-width:760px){.logo img{height:40px;max-height:40px}}</style>
+    <style>
+        .logo img {
+            filter: none;
+            height: 50px;
+            width: auto;
+            max-height: 50px;
+            display: block;
+            object-fit: contain
+        }
+
+        @media(max-width:760px) {
+            .logo img {
+                height: 40px;
+                max-height: 40px
+            }
+        }
+    </style>
 </head>
+
 <body>
     <header class="cabecalho cabecalho--interno">
         <div class="container navegacao">
-            <a class="logo" href="index.html" aria-label="Petit Biscuit - Início"><img src="img/Ativo 17.png" alt="Petit Biscuit"></a>
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span><span class="visually-hidden">Abrir menu</span></button>
+            <a class="logo" href="index.html" aria-label="Petit Biscuit - Início"><img src="img/Ativo 17.png"
+                    alt="Petit Biscuit"></a>
+            <button class="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="menu-principal"><span></span><span></span><span></span><span
+                    class="visually-hidden">Abrir menu</span></button>
             <nav id="menu-principal">
                 <a href="index.html#colecoes">Catálogos</a>
                 <a href="index.html#sobre">A Petit Biscuit</a>
                 <a href="https://www.instagram.com/petitbiscuit.oficial/" target="_blank" rel="noopener">Instagram</a>
-                <button class="contato-toggle" type="button" aria-expanded="false" aria-controls="contato-modal">Fale conosco</button>
+                <button class="contato-toggle" type="button" aria-expanded="false" aria-controls="contato-modal">Fale
+                    conosco</button>
             </nav>
         </div>
     </header>
@@ -41,7 +65,8 @@
                 <div class="biblioteca-cabecalho biblioteca-cabecalho--pagina">
                     <p class="eyebrow">Petit Biscuit</p>
                     <h1>Catálogos</h1>
-                    <p>Uma biblioteca que cresce a cada celebração. Veja o catálogo atual, os próximos lançamentos e as coleções que já passaram.</p>
+                    <p>Uma biblioteca que cresce a cada celebração. Veja o catálogo atual, os próximos lançamentos e as
+                        coleções que já passaram.</p>
                 </div>
 
                 <div class="catalogos-grupo">
@@ -62,10 +87,31 @@
         </section>
     </main>
 
-    <footer><div class="container rodape"><a class="logo" href="index.html"><img src="img/Ativo 17.png" alt="Petit Biscuit"></a><div><a href="tel:+5516999619400">(16) 99961-9400</a><a href="mailto:contato@petitbiscuit.com.br">contato@petitbiscuit.com.br</a></div><p>Matão - SP · © <span class="ano"></span> Petit Biscuit</p></div></footer>
+    <footer>
+        <div class="container rodape"><a class="logo" href="index.html"><img src="img/Ativo 17.png"
+                    alt="Petit Biscuit"></a>
+            <div><a href="tel:+5516999619400">(16) 99961-9400</a><a
+                    href="mailto:contato@petitbiscuit.com.br">contato@petitbiscuit.com.br</a></div>
+            <p>Matão - SP · © <span class="ano"></span> Petit Biscuit</p>
+        </div>
+    </footer>
 
-    <div class="contato-modal" id="contato-modal" hidden><div class="contato-modal__fundo" data-fechar-contato></div><section class="contato-modal__conteudo" role="dialog" aria-modal="true" aria-labelledby="titulo-contato"><button class="contato-modal__fechar" type="button" aria-label="Fechar contato" data-fechar-contato>&times;</button><p class="eyebrow">Fale conosco</p><h2 id="titulo-contato">Vamos criar algo especial?</h2><p>Escolha como prefere conversar com a gente.</p><a class="botao botao--principal" href="https://wa.me/5516999619400" target="_blank" rel="noopener">WhatsApp</a><a class="contato-modal__email" href="mailto:contato@petitbiscuit.com.br">contato@petitbiscuit.com.br</a></section></div>
+    <div class="contato-modal" id="contato-modal" hidden>
+        <div class="contato-modal__fundo" data-fechar-contato></div>
+        <section class="contato-modal__conteudo" role="dialog" aria-modal="true" aria-labelledby="titulo-contato">
+            <button class="contato-modal__fechar" type="button" aria-label="Fechar contato"
+                data-fechar-contato>&times;</button>
+            <p class="eyebrow">Fale conosco</p>
+            <h2 id="titulo-contato">Vamos criar algo especial?</h2>
+            <p>Escolha como prefere conversar com a gente.</p><a class="botao botao--principal"
+                href="https://wa.me/5516999619400" target="_blank" rel="noopener">WhatsApp</a><a
+                class="contato-modal__email" href="mailto:contato@petitbiscuit.com.br">contato@petitbiscuit.com.br</a>
+        </section>
+    </div>
     <script src="js/catalogos.js?v=66c4474558"></script>
-    <script src="js/script.js?v=20260820-1"></script>
+    <script src="js/script.js?v=20261202-1"></script>
+    <!-- Efeito de neve de Natal: comente a linha abaixo para desativar após o Natal -->
+    <script src="js/neve-natal.js?v=20261202-1" defer></script>
 </body>
+
 </html>
