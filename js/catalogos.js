@@ -8,16 +8,9 @@ window.PETIT_BISCUIT_CATALOGOS = [
     "status": "atual"
   },
   {
-    "arquivo": "vigente/Dia das Crianças.pdf",
-    "capa": "Dia das Crianças.jpg",
-    "titulo": "Dia das Crianças",
-    "ano": null,
-    "status": "atual"
-  },
-  {
-    "arquivo": "vigente/Dia dos Professores.pdf",
-    "capa": "Dia dos Professores.JPG",
-    "titulo": "Dia dos Professores",
+    "arquivo": "vigente/Menu de Natal.pdf",
+    "capa": "Menu de Natal.JPG",
+    "titulo": "Menu de Natal",
     "ano": null,
     "status": "atual"
   },
@@ -36,10 +29,24 @@ window.PETIT_BISCUIT_CATALOGOS = [
     "status": "passado"
   },
   {
+    "arquivo": "Dia das Crianças.pdf",
+    "capa": "Dia das Crianças.jpg",
+    "titulo": "Dia das Crianças",
+    "ano": null,
+    "status": "passado"
+  },
+  {
     "arquivo": "Dia dos Pais 26.pdf",
     "capa": "Dia dos Pais 26.jpg",
     "titulo": "Dia dos Pais",
     "ano": 2026,
+    "status": "passado"
+  },
+  {
+    "arquivo": "Dia dos Professores.pdf",
+    "capa": "Dia dos Professores.JPG",
+    "titulo": "Dia dos Professores",
+    "ano": null,
     "status": "passado"
   }
 ];
