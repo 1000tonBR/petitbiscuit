@@ -38,6 +38,44 @@
                 max-height: 40px
             }
         }
+
+        .catalogo-topo {
+            margin-bottom: 24px;
+        }
+
+        .botao-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(66, 20, 11, 0.18);
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--vinho);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .botao-voltar:hover {
+            background: #42140B;
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(66, 20, 11, 0.16);
+        }
+
+        .botao-voltar:focus-visible {
+            outline: 2px solid var(--dourado);
+            outline-offset: 2px;
+        }
+
+        @media(max-width:560px) {
+            .catalogo-topo {
+                margin-bottom: 18px;
+            }
+        }
     </style>
 </head>
 
@@ -62,6 +100,9 @@
     <main class="pagina-catalogos">
         <section class="secao">
             <div class="container">
+                <div class="catalogo-topo">
+                    <a class="botao-voltar" href="index.html"><span aria-hidden="true">←</span> Voltar para o início</a>
+                </div>
                 <div class="biblioteca-cabecalho biblioteca-cabecalho--pagina">
                     <p class="eyebrow">Petit Biscuit</p>
                     <h1>Catálogos</h1>
