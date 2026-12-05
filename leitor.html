@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HD8RQTGHDZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-HD8RQTGHDZ');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizar Catálogo | Petit Biscuit</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #faf9f6;
+      font-family: 'Poppins', sans-serif;
+      color: #222;
+    }
+
+    .swiper { width: 100vw; height: 100vh; }
+
+    .swiper-slide {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      padding: 64px 16px 76px 16px;
+    }
+
+    .swiper-zoom-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .swiper-zoom-container canvas {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+      background: #fff;
+      border-radius: 4px;
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #faf9f6;
+      z-index: 50;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #666;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .btn-voltar {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      z-index: 20;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: #333;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      transition: background 0.2s ease;
+    }
+    .btn-voltar:hover { background: #fff; }
+
+    .swiper-button-next, .swiper-button-prev {
+      color: #222;
+      width: 44px;
+      height: 44px;
+      transition: transform 0.2s ease;
+    }
+    .swiper-button-next:after, .swiper-button-prev:after { font-size: 18px; }
+    .swiper-button-next:hover, .swiper-button-prev:hover { transform: scale(1.1); }
+
+    .hud-bottom {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #666;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="catalogo.html" class="btn-voltar">← Catálogos</a>
+
+  <div id="loader">Carregando catálogo...</div>
+
+  <div class="swiper">
+    <div class="swiper-wrapper" id="pdf-pages"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+
+  <div class="hud-bottom">
+    <span id="page-indicator">-- / --</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const arquivoParam = params.get('arquivo') || 'Café da manhã.pdf';
+    const PDF_URL = './' + encodeURI(arquivoParam);
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    async function renderPageToCanvas(pdf, pageNum, canvas, scale) {
+      const page = await pdf.getPage(pageNum);
+      const viewport = page.getViewport({ scale });
+      const context = canvas.getContext('2d');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvasContext: context, viewport }).promise;
+    }
+
+    async function loadPDF() {
+      try {
+        const pdf = await pdfjsLib.getDocument(PDF_URL).promise;
+        const totalPages = pdf.numPages;
+        const wrapper = document.getElementById('pdf-pages');
+        const renderScale = 2.2;
+
+        document.getElementById('page-indicator').textContent =
+          `01 / ${String(totalPages).padStart(2, '0')}`;
+
+        const canvases = [];
+        for (let i = 1; i <= totalPages; i++) {
+          const slide = document.createElement('div');
+          slide.className = 'swiper-slide';
+
+          const zoomContainer = document.createElement('div');
+          zoomContainer.className = 'swiper-zoom-container';
+
+          const canvas = document.createElement('canvas');
+          zoomContainer.appendChild(canvas);
+          slide.appendChild(zoomContainer);
+          wrapper.appendChild(slide);
+          canvases.push(canvas);
+        }
+
+        await renderPageToCanvas(pdf, 1, canvases[0], renderScale);
+        document.getElementById('loader').style.display = 'none';
+
+        new Swiper('.swiper', {
+          speed: 550,
+          grabCursor: true,
+          zoom: {
+            maxRatio: 3,
+            minRatio: 1
+          },
+          keyboard: { enabled: true },
+          navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev'
+          },
+          on: {
+            slideChange: function () {
+              const current = this.activeIndex;
+              document.getElementById('page-indicator').textContent =
+                `${String(current + 1).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`;
+            }
+          }
+        });
+
+        for (let pageNum = 2; pageNum <= totalPages; pageNum++) {
+          await renderPageToCanvas(pdf, pageNum, canvases[pageNum - 1], renderScale);
+        }
+      } catch (err) {
+        document.getElementById('loader').innerHTML =
+          'Não foi possível abrir o catálogo.<br><small style="margin-top:8px;display:block;letter-spacing:1px;">Verifique se o arquivo PDF existe na pasta informada.</small>';
+        console.error(err);
+      }
+    }
+
+    loadPDF();
+  </script>
+</body>
+</html>

@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     const classeEstado=emBreve?'catalogo-card--embreve':atual?'catalogo-card--atual':'catalogo-card--passado';
     card.className=`catalogo-card ${classeEstado}${catalogo.capa?' catalogo-card--com-capa':' catalogo-card--sem-capa'}`;
     if(!emBreve){
-      card.href=caminhoArquivo('pdf',catalogo.arquivo);
+      card.href=`leitor.html?arquivo=${encodeURIComponent(`pdf/${catalogo.arquivo}`)}`;
       card.target='_blank';
       card.rel='noopener';
     }
