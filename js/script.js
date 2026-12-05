@@ -114,23 +114,39 @@ document.addEventListener('DOMContentLoaded',async()=>{
       .forEach(catalogo=>lista.appendChild(criarCardCatalogo(catalogo)));
   });
 
+  const extrairNomeArquivoPdf=href=>{
+    if(!href)return '';
+    let caminho=href;
+    try{
+      const url=new URL(href,window.location.href);
+      caminho=url.searchParams.get('arquivo')||url.pathname;
+    }catch(_){
+      const consulta=href.match(/[?&]arquivo=([^&]+)/);
+      caminho=consulta?consulta[1]:href;
+    }
+    try{
+      caminho=decodeURIComponent(caminho);
+    }catch(_){}
+    return caminho.split(/[\\/]/).pop().replace(/\.pdf$/i,'').trim();
+  };
+
   document.querySelectorAll('a.catalogo-card[href*=".pdf"]').forEach(card=>{
-    const arquivo=decodeURIComponent(card.getAttribute('href').split('/').pop()).replace(/\.pdf$/i,'');
-    const partes=arquivo.match(/^(.*?)(?:\s+(\d{2}))?$/);
+    const arquivo=extrairNomeArquivoPdf(card.getAttribute('href'));
+    const partes=arquivo.match(/^(.*?)(?:\s+(\d{2}|\d{4}))?$/);
     const titulo=partes?.[1]?.trim();
-    const anoCurto=partes?.[2];
+    const anoInformado=partes?.[2];
     const tituloCard=card.querySelector('h3');
 
     if(titulo&&tituloCard)tituloCard.textContent=titulo;
 
-    if(anoCurto){
+    if(anoInformado){
       let anoCard=card.querySelector('.catalogo-card__ano');
       if(!anoCard){
         anoCard=document.createElement('span');
         anoCard.className='catalogo-card__ano';
         card.appendChild(anoCard);
       }
-      anoCard.textContent=`20${anoCurto}`;
+      anoCard.textContent=anoInformado.length===2?`20${anoInformado}`:anoInformado;
     }
 
   });
